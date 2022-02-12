@@ -112,3 +112,9 @@ code <- semproducible(iris[, 1:4], formula="Sepal.Length ~ Sepal.Width + Petal.L
 If the code fails, you will get an error message. If the code runs successfully, semproducible will simply inform you of so and return the code. 
 
 *Note: semproducible does not evaluate model fit or model convergence!*
+
+## Why doesn't my generated code produce the exact same result?
+
+The generated code will produce *similar* result to your original lavaan model. This is because the generated code creates a covariance matrix of your raw data, and the modeling is based on the covariance matrix.
+
+You can control the similarly by increasing the `digits` argument. The higher the number, the more similar the generated result will be. However, it is likely that the value is at its maximum already.
