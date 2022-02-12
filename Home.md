@@ -5,18 +5,20 @@ This wiki answers some common questions about [semproducible](https://github.com
 Use the `save_code()` function:
 
 ```r
+code <- semproducible(...)
+
 save_code(code, "my_file.r")
 ```
 
-If `my_file.r` already exists, the function will not continue. You need to explicitly add the `overwrite = TRUE` parameter to overwrite existing files:
+If `my_file.r` already exists, the function will not continue. You need to explicitly add the `overwrite=TRUE` parameter to overwrite existing files:
 
 ```r
-save_code(code, "my_file.r", overwrite = TRUE)
+save_code(code, "my_file.r", overwrite=TRUE)
 ```
 
 ## Do I need to specify all columns?
 
-When you want to reproduce all possible models, the default behavior is that semproducible requires you to specify which columns that will be used in the covariance matrix.
+When you want to generate code for a data frame, the default behavior is that semproducible requires you to specify which numeric columns that will be used in the covariance matrix.
 
 Look at the `iris` dataset, for example:
 
@@ -34,15 +36,15 @@ head(iris)
 6          5.4         3.9          1.7         0.4  setosa
 ```
 
-The column `Species` is a factor, which means that you will get an error if used with semproducible.
+The column `Species` is a factor, which means that you will get an error since semproducible require numeric columns.
 
-Use `drop_non_numeric = TRUE` to automatically drop any column that is not numeric:
+Use `drop_non_numeric=TRUE` to automatically drop any column that is not numeric:
 
 ```r
-code <- semproducible(iris, drop_non_numeric = TRUE)
+semproducible(iris, drop_non_numeric=TRUE)
 ```
 
-The column `Species` is now dropped:
+The following message is then displayed:
 
 ```
 Dropped 1 non-numeric column(s): Species 
@@ -52,11 +54,11 @@ Dropped 1 non-numeric column(s): Species
 
 If you have a large data frame you want to fit on a page (e.g. journal article or appendix), you can control the physical width of the generated code. For example:
 
-- Set `vars_per_line = 2` to use two variables/values per line
-- Set `digits = 4` to round numbers into four decimals (the default behavior is to use as many decimals as your current R session)
+- Set `vars_per_line=2` to use two variables/values per line
+- Set `digits=4` to round numbers into four decimals (the default behavior is to use as many decimals as your current R session)
 
 ```r
-semproducible(iris, drop_non_numeric = TRUE, vars_per_line = 2, digits = 4)
+semproducible(iris, drop_non_numeric=TRUE, vars_per_line=2, digits=4)
 ```
 
 Output:
@@ -101,12 +103,12 @@ sem(model, data = PoliticalDemocracy) %>%
 
 ## How do I know that my generated code is correct?
 
-Use the `eval = TRUE` argument to run and evaluate the code automatically. 
+Use the `eval=TRUE` argument to run and evaluate the code automatically. 
 
 ```r
-code <- semproducible(iris[, 1:4], formula = "Sepal.Length ~ Sepal.Width + Petal.Length", eval = TRUE)
+code <- semproducible(iris[, 1:4], formula="Sepal.Length ~ Sepal.Width + Petal.Length", eval=TRUE)
 ```
 
-If the code fails, you will get an error message. If the code runs successfully, semproducible will simply inform you of so and return your code. 
+If the code fails, you will get an error message. If the code runs successfully, semproducible will simply inform you of so and return the code. 
 
 *Note: semproducible does not evaluate model fit or model convergence!*
